@@ -203,7 +203,7 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 .mu-t b{display:block;font-size:22px;line-height:1.1}
 .mu-t span{font-size:15px;opacity:.85}
 .sp{grid-column:1/-1;border-radius:12px;overflow:hidden;min-height:0}
-.sp iframe{display:block;border:0}
+.sp iframe,.music>iframe{display:block;border:0;grid-column:1/-1;border-radius:12px;width:100%}
 .spfb{grid-column:1/-1;display:none;justify-self:start}
 .lnk{display:inline-flex;align-items:center;gap:6px;font:600 16px Outfit,sans-serif;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:11px 18px;text-decoration:none;box-shadow:4px 4px 0 #111}
 .lnk.g{background:#1ed760}
@@ -592,7 +592,7 @@ H.addEventListener('click',()=>{if(busy)return;if(hooks.help)return hooks.help()
 const strip=PH.map((_,i)=>pol(i,i%2?-3:3)).join('');
 document.querySelectorAll('.mq .tr').forEach(t=>{t.innerHTML=strip+strip});
 $('wall').innerHTML=PH.map((_,i)=>pol(i,[4,-3,2,-5,3,-2,5,-4,2,-3][i]).replace('style="','style="--d:-'+(i*.37).toFixed(2)+'s;')).join('');
-function final(){clean();cur=LV.length;busy=false;paint('#d7192a','#fff');$('ans').textContent=love;show('final');pips(true);rain(5000);setTimeout(()=>burst(innerWidth/2,innerHeight*.3,160),200);music(true)}
+function final(){clean();cur=LV.length;busy=false;paint('#d7192a','#fff');$('ans').textContent=love;show('final');pips(true);rain(5000);setTimeout(()=>burst(innerWidth/2,innerHeight*.3,160),200);mkCtrl();music(true);setTimeout(()=>{if(!ctrl&&cur===LV.length)$('spfb').style.display='inline-flex'},7000)}
 /* ¿cuánto te amo? */
 const LMT=[[60,'Mmm… cargando…'],[100,'100%. Pará, sigue subiendo.'],[100,'Error: no entra en la barra.'],[100,'Ni en esta barra ni en ninguna.'],[100,'Hasta el infinito y un poquito más.']];let lmi=0;
 $('howmuch').addEventListener('click',e=>{const[w,t]=LMT[lmi%LMT.length];lmi++;$('lmi').style.width='0';void $('lmi').offsetWidth;$('lmi').style.width=w+'%';$('lmt').textContent='';
@@ -607,11 +607,12 @@ let ctrl=null,paused=true,userPaused=false;
 const disc=$('disc'),mute=$('mute');
 function setLbl(){mute.textContent=paused?'Poner música':'Silenciar música';disc.classList.toggle('stop',paused)}
 function music(onOff){if(!ctrl)return;try{if(onOff&&!userPaused)ctrl.play();if(!onOff)ctrl.pause()}catch(_){}}
-window.onSpotifyIframeApiReady=API=>{API.createController($('sp'),{uri:'spotify:track:5ImiDekN2EOrninm5rxRii',width:'100%',height:80},c=>{ctrl=c;
- c.addListener('playback_update',e=>{paused=e.data.isPaused;setLbl()});if(cur===LV.length){mute.hidden=false;music(true)}})};
-mute.addEventListener('click',()=>{if(!ctrl)return;userPaused=!paused;try{ctrl.togglePlay()}catch(_){}});
-document.addEventListener('pointerdown',e=>{if(cur===LV.length&&paused&&!userPaused&&!e.target.closest('#mute,#sp'))music(true)});
-setTimeout(()=>{if(!ctrl)$('spfb').style.display='inline-flex'},6000);
+let SAPI=null,making=false;
+window.onSpotifyIframeApiReady=API=>{SAPI=API;if(cur===LV.length)mkCtrl()};
+function mkCtrl(){if(!SAPI||ctrl||making)return;making=true;
+ SAPI.createController($('sp'),{uri:'spotify:track:5ImiDekN2EOrninm5rxRii',width:'100%',height:152},c=>{ctrl=c;$('spfb').style.display='none';
+  c.addListener('playback_update',e=>{paused=e.data.isPaused;setLbl()});c.addListener('ready',()=>{if(cur===LV.length){mute.hidden=false;music(true)}});
+  if(cur===LV.length){mute.hidden=false;music(true)}})}
 
 /* ---------- ingreso ---------- */
 const no=$('no'),NO=['Ni se te ocurra','Opción eliminada','Esto no existe','Agotado para siempre','No figura en el sistema'];
