@@ -614,6 +614,8 @@ function mkCtrl(){if(!SAPI||ctrl||making)return;making=true;
  SAPI.createController($('sp'),{uri:'spotify:track:5ImiDekN2EOrninm5rxRii',width:'100%',height:152},c=>{ctrl=c;$('spfb').style.display='none';
   c.addListener('playback_update',e=>{const d=e.data;paused=d.isPaused;setLbl();if(d.duration&&d.position>=d.duration-400&&!userPaused){try{c.seek(0);c.resume()}catch(_){}}});c.addListener('ready',()=>{if(cur===LV.length){mute.hidden=false;music(true)}});
   if(cur===LV.length){mute.hidden=false;music(true)}})}
+mute.addEventListener('click',()=>{if(!ctrl)return;userPaused=!userPaused;paused=userPaused;setLbl();try{if(userPaused)ctrl.pause();else ctrl.resume()}catch(_){}});
+document.addEventListener('pointerdown',e=>{if(cur===LV.length&&paused&&!userPaused&&!e.target.closest('#mute'))music(true)});
 
 /* ---------- ingreso ---------- */
 const no=$('no'),NO=['Ni se te ocurra','Opción eliminada','Esto no existe','Agotado para siempre','No figura en el sistema'];
