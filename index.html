@@ -263,8 +263,8 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 <div class="tk" style="--c:#ffd400;--r:-1.4deg">
 <div class="tk-m"><span class="tk-top">Entrada 1 de 2 · Dillom presenta</span><strong class="disp tk-big">La Nueva Violencia</strong>
 <div class="tk-row"><span>Domingo 13 de diciembre</span><span>LNV Club · Predio Ferro</span><span>Av. Avellaneda 1240, Caballito</span></div>
-<span class="tk-who">Admite a: el gordo</span></div>
-<div class="tk-s"><i></i><small>N° 001 · Gordo</small></div>
+<span class="tk-who">Admite a: Ramita</span></div>
+<div class="tk-s"><i></i><small>N° 001 · Ramita</small></div>
 </div>
 <div class="tk" style="--c:#ff4fa3;--r:1.2deg">
 <div class="tk-m"><span class="tk-top">Entrada 2 de 2 · Dillom presenta</span><strong class="disp tk-big">La Nueva Violencia</strong>
@@ -284,7 +284,7 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 <p>Al entrar dijiste que estás enamorado: “<span id="ans">Sí</span>”. Yo también.</p>
 <p>Me ayudás a estar bien todos los días y tu compañía es irreemplazable. Además de ser mi amigo, sos la mejor persona que pude haber elegido para estar conmigo.</p>
 <p>De ahora en más espero compartir toda una vida juntos, y muchísimas cosas más. Estoy muy feliz de tenerte, y gracias siempre por todo.</p>
-<p class="disp love">Te amo, gordo.</p>
+<p class="disp love">Te amo, mi gordito.</p>
 <p class="sig">De: Sere<br>Para: Ramita</p>
 </div>
 
@@ -311,7 +311,7 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 
 <button class="mute" id="mute" type="button" hidden>Silenciar música</button>
 <div class="toast" id="toast" role="status"></div>
-<button class="peek" id="peek" type="button" aria-label="Perrito"><img src="img/perro-sticker.png" alt=""><span id="peekt">¿Seguís ahí, gordo?</span></button>
+<button class="peek" id="peek" type="button" aria-label="Perrito"><img src="img/perro-sticker.png" alt=""><span id="peekt">¿Seguís ahí, gordito?</span></button>
 <div class="lb" id="lb"></div>
 <div id="wipe" aria-hidden="true" style="position:fixed;inset:0;z-index:40;pointer-events:none;clip-path:circle(0% at 50% 55%)"></div>
 <canvas id="cf" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
@@ -347,7 +347,7 @@ function burst(x,y,n=90){if(RM)n=15;for(let i=0;i<n;i++){const a=Math.random()*6
 function hearts(x,y,n=11){if(RM)n=3;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,s=3+Math.random()*5;parts.push(piece(x,y,Math.cos(a)*s,Math.sin(a)*s-1,1))}kick()}
 function rain(ms){if(RM)return;const end=performance.now()+ms;const f=()=>{for(let i=0;i<4;i++)parts.push(piece(Math.random()*innerWidth,-20,(Math.random()-.5)*2,1+Math.random()*2,Math.random()<.4));kick();if(performance.now()<end)setTimeout(f,80)};f()}
 function arenaBurst(n){const r=A.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.55,n)}
-const LUV=['te amo','te quiero','sos el mejor','éxitos en todo','gracias por todo','qué suerte tenerte','vamos, gordo','sos un genio','vas a aprobar todo','qué lindo sos','te banco','gordo'];
+const LUV=['te amo','te quiero','sos el mejor','éxitos en todo','gracias por todo','qué suerte tenerte','vamos, gordo','mi gordito','sos un genio','vas a aprobar todo','qué lindo sos','te banco','gordo'];
 const LC=['#ff4fa3','#ffd400','#20c4f4','#ff3b30','#19c15a','#ffffff','#ff8a00'];
 /* ---------- interacciones de amor ---------- */
 const fx=(cls,html,x,y,ms)=>{const d=document.createElement('div');d.className='fx '+cls;d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--rt',(Math.random()*30-15)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
@@ -375,14 +375,14 @@ document.addEventListener('dblclick',e=>{if(e.target.closest('button,a,input'))r
 let lastTrail=0;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const n=performance.now();if(n-lastTrail<70)return;lastTrail=n;
  const p=piece(e.clientX,e.clientY,(Math.random()-.5)*.8,-.6-Math.random(),1);p.w=5+Math.random()*5;p.l=.55;parts.push(p);kick();idle()});
 /* palabras secretas */
-let typed='';const SECRET={teamo:()=>{toast('¡Yo más!');rain(2500)},sere:()=>toast('La que armó todo esto.'),dillom:()=>toast('13 de diciembre. Vos y yo.'),gordo:()=>{toast('Ese sos vos.');hearts(innerWidth/2,innerHeight/2,40)}};
+let typed='';const SECRET={teamo:()=>{toast('¡Yo más!');rain(2500)},sere:()=>toast('La que armó todo esto.'),dillom:()=>toast('13 de diciembre. Vos y yo.'),gordo:()=>{toast('Ese sos vos.');hearts(innerWidth/2,innerHeight/2,40)},gordito:()=>{toast('Mi gordito.');burst(innerWidth/2,innerHeight/2,100)}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-12);for(const k in SECRET)if(typed.endsWith(k)){SECRET[k]();typed=''}idle()});
 /* perrito que espía cuando no hay actividad */
-const PK=$('peek'),PKT=$('peekt');let it;const PKL=['¿Seguís ahí, gordo?','¿Te dormiste?','Guau. (traducción: te amo)','Che, ¿y el regalo?','Estoy cuidando tu regalo.'];
+const PK=$('peek'),PKT=$('peekt');let it;const PKL=['¿Seguís ahí, gordito?','¿Te dormiste?','Guau. (traducción: te amo)','Che, ¿y el regalo?','Estoy cuidando tu regalo.'];
 function idle(){if(PK.classList.contains('on'))PK.classList.remove('on');clearTimeout(it);it=setTimeout(()=>{PKT.textContent=pick(PKL);PK.classList.add('on')},22000)}
 PK.addEventListener('click',()=>{toast('¡Guau! Me encontraste.');PK.classList.remove('on')});idle();
 /* el título de la pestaña te extraña */
-const TT=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'¡Volvé, gordo!':TT});
+const TT=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'¡Volvé, gordito!':TT});
 /* foto en grande al tocarla */
 const LB=$('lb');document.addEventListener('click',e=>{const p=e.target.closest('.pol');if(p&&!p.closest('.lb')&&!p.closest('.fx')){LB.innerHTML=p.outerHTML;LB.classList.add('on');hearts(e.clientX,e.clientY,20)}});
 LB.addEventListener('click',()=>LB.classList.remove('on'));
@@ -452,7 +452,7 @@ const LV=[
 {bg:'#ff8a00',tint:'#ffc27a',ink:'#111',paper:'#ffd400',rib:'#ff3b30',pat:'zig',t:'El botón tímido',
  note:'Gracias por hacerme compañía todos los días, gordo. Ojo que este botón es medio tímido.',
  hint:'Agarralo si podés.',won:'Lo agarraste. Pobrecito, estaba agotado.',helpAt:15000,
- run(){const b=mk('Abrir');mid(b);let left=5,cd=0;const L=['Uy, no.','Casi.','Muy lento, gordo.','Ni ahí.','Jajaja, otra vez.'];
+ run(){const b=mk('Abrir');mid(b);let left=5,cd=0;const L=['Uy, no.','Casi.','Muy lento, gordito.','Ni ahí.','Jajaja, otra vez.'];
   const tired=()=>{b.textContent='Ok, me cansé';say('Me cansé de correr. Agarrame, dale.')};
   const flee=pt=>{far(b,pt);left--;if(left<=0)tired();else say(L[4-left])};
   on(A,'pointermove',()=>{if(left>0&&!busy&&performance.now()>cd&&near(b,95)){cd=performance.now()+250;flee()}});
@@ -547,7 +547,7 @@ const LV=[
   loop(dt=>{v=Math.max(0,v-dt*(mercy?.1:.24));bar.style.width=Math.min(100,v*100)+'%';C.textContent=`Moño: ${Math.min(100,Math.round(v*100))}%`;if(drift)step(b,dt,mercy?.4:1)})}},
 
 {bg:'#111111',tint:'#262626',ink:'#fff',line:'#fff',paper:'#d7192a',rib:'#ffd400',pat:'gold',t:'El jefe final',
- note:'Última capa, la más difícil. Vos podés, gordo.',
+ note:'Última capa, la más difícil. Vos podés, gordito.',
  hint:'Atrapá el que dice Abrir, 3 veces. Ojo: se cambian los nombres.',won:'LO LOGRASTE. Ahora sí…',helpAt:0,
  run(){let phase=0,asked=0,cd=0,real=0,prev=0,swapT=0;const t0=performance.now();const all=[mk('Abrir')];bouncer(all[0],340);C.textContent='Faltan 3';
   const fakes=['Abrír','Abir','Arbir','Abrri'];
