@@ -263,8 +263,8 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 <div class="tk" style="--c:#ffd400;--r:-1.4deg">
 <div class="tk-m"><span class="tk-top">Entrada 1 de 2 · Dillom presenta</span><strong class="disp tk-big">La Nueva Violencia</strong>
 <div class="tk-row"><span>Domingo 13 de diciembre</span><span>LNV Club · Predio Ferro</span><span>Av. Avellaneda 1240, Caballito</span></div>
-<span class="tk-who">Admite a: Ramita</span></div>
-<div class="tk-s"><i></i><small>N° 001 · Ramita</small></div>
+<span class="tk-who">Admite a: el gordo</span></div>
+<div class="tk-s"><i></i><small>N° 001 · Gordo</small></div>
 </div>
 <div class="tk" style="--c:#ff4fa3;--r:1.2deg">
 <div class="tk-m"><span class="tk-top">Entrada 2 de 2 · Dillom presenta</span><strong class="disp tk-big">La Nueva Violencia</strong>
@@ -281,10 +281,10 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 <div class="mq rev" id="mq2"><div class="tr"></div></div>
 
 <div class="letter">
-<p>Al entrar dijiste que estás enamorado: “<span id="ans">Sí</span>”. Yo también, y un poquito más.</p>
-<p>Gracias por tu compañía, por haberte encontrado y por alegrarme los días. Valoro muchísimo todo lo que tenemos.</p>
-<p>De ahora en más espero compartir toda una vida juntos, y muchísimas cosas más. Estoy muy feliz de tenerte.</p>
-<p class="disp love">Te amo, mi gordito.</p>
+<p>Al entrar dijiste que estás enamorado: “<span id="ans">Sí</span>”. Yo también.</p>
+<p>Me ayudás a estar bien todos los días y tu compañía es irreemplazable. Además de ser mi amigo, sos la mejor persona que pude haber elegido para estar conmigo.</p>
+<p>De ahora en más espero compartir toda una vida juntos, y muchísimas cosas más. Estoy muy feliz de tenerte, y gracias siempre por todo.</p>
+<p class="disp love">Te amo, gordo.</p>
 <p class="sig">De: Sere<br>Para: Ramita</p>
 </div>
 
@@ -295,7 +295,7 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 </div>
 
 <div class="wall" id="wall"></div>
-<p class="sec">Secretos: escribí <b>teamo</b> con el teclado, hacé doble clic, o dejá el dedo apretado un ratito en cualquier lado.</p>
+<p class="sec">Secretos: escribí <b>teamo</b> o <b>gordo</b> con el teclado, hacé doble clic, o dejá el dedo apretado un ratito en cualquier lado.</p>
 <button class="again" id="again" type="button">Abrir todo de nuevo</button>
 <style>
 .lmbox{background:#ffd400;color:#111;border:4px solid #111;border-radius:22px;box-shadow:8px 8px 0 #111;padding:20px;margin:0 0 40px;display:grid;gap:14px}
@@ -311,7 +311,7 @@ button,a,label,input[type=radio],.pol{cursor:url(img/cursor-tilt.png) 38 34,poin
 
 <button class="mute" id="mute" type="button" hidden>Silenciar música</button>
 <div class="toast" id="toast" role="status"></div>
-<button class="peek" id="peek" type="button" aria-label="Perrito"><img src="img/perro-sticker.png" alt=""><span id="peekt">¿Seguís ahí, gordito?</span></button>
+<button class="peek" id="peek" type="button" aria-label="Perrito"><img src="img/perro-sticker.png" alt=""><span id="peekt">¿Seguís ahí, gordo?</span></button>
 <div class="lb" id="lb"></div>
 <div id="wipe" aria-hidden="true" style="position:fixed;inset:0;z-index:40;pointer-events:none;clip-path:circle(0% at 50% 55%)"></div>
 <canvas id="cf" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
@@ -325,7 +325,7 @@ const A=$('arena'),G=$('giftbox'),S=$('say'),H=$('help'),C=$('cnt'),SH=$('shout'
 let who='Ramita',love='Sí',cur=-1,off=[],mercy=false,busy=false,ptr=null,hooks={},lastSay=0;
 
 /* ---------- fotos ---------- */
-const PH=[['01','noche de recital'],['02','abrazote'],['03','panchos y vos'],['04','mi lugar favorito'],['05','cachetitos'],
+const PH=[['01','noche de recital'],['02','abrazote'],['03','panchos y vos'],['04','nosotros'],['05','cachetitos'],
  ['06','fiaca juntos'],['07','trompitas'],['08','en la cancha'],['09','mi favorito'],['10','otra vez cancha']];
 PH.forEach(p=>{const im=new Image();im.src=`fotos/${p[0]}.jpg`});
 const pol=(i,rot)=>`<figure class="pol" style="--rot:${rot}deg"><img src="fotos/${PH[i][0]}.jpg" alt="Foto de Sere y Ramita" loading="lazy"><figcaption>${PH[i][1]}</figcaption></figure>`;
@@ -347,7 +347,7 @@ function burst(x,y,n=90){if(RM)n=15;for(let i=0;i<n;i++){const a=Math.random()*6
 function hearts(x,y,n=11){if(RM)n=3;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,s=3+Math.random()*5;parts.push(piece(x,y,Math.cos(a)*s,Math.sin(a)*s-1,1))}kick()}
 function rain(ms){if(RM)return;const end=performance.now()+ms;const f=()=>{for(let i=0;i<4;i++)parts.push(piece(Math.random()*innerWidth,-20,(Math.random()-.5)*2,1+Math.random()*2,Math.random()<.4));kick();if(performance.now()<end)setTimeout(f,80)};f()}
 function arenaBurst(n){const r=A.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.55,n)}
-const LUV=['te amo','te adoro','sos mi vida','te extraño','éxitos en todo','sos el mejor','mi gordito','te elijo','sos lo más','vas a aprobar todo','te re quiero','mi persona favorita','qué lindo sos','sos mi lugar','te pienso'];
+const LUV=['te amo','te quiero','sos el mejor','éxitos en todo','gracias por todo','qué suerte tenerte','vamos, gordo','sos un genio','vas a aprobar todo','qué lindo sos','te banco','gordo'];
 const LC=['#ff4fa3','#ffd400','#20c4f4','#ff3b30','#19c15a','#ffffff','#ff8a00'];
 /* ---------- interacciones de amor ---------- */
 const fx=(cls,html,x,y,ms)=>{const d=document.createElement('div');d.className='fx '+cls;d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--rt',(Math.random()*30-15)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
@@ -364,25 +364,25 @@ const EFX=[
  (x,y)=>{for(let i=0;i<3;i++)setTimeout(()=>hearts(x+(Math.random()-.5)*80,y+(Math.random()-.5)*60,8),i*120);phrase(x,y)}
 ];
 let clicks=0,fxi=0;const KS=$('kiss');
-const KM={10:'¡10 besitos! Vas bien.',25:'¡25 besitos! Te amo.',50:'¡50 besitos! Sos de no creer.',100:'¡100 besitos! Récord mundial.',200:'200 besitos. Ya no sé qué más decirte: te amo.'};
+const KM={10:'¡10 besitos! Vas bien.',25:'¡25 besitos!',50:'¡50 besitos! Sos insistente.',100:'¡100 besitos! Récord mundial.',200:'200 besitos. Ya está, te amo.'};
 document.addEventListener('pointerdown',e=>{hearts(e.clientX,e.clientY);clicks++;KS.textContent=`besitos: ${clicks}`;KS.classList.remove('bump');void KS.offsetWidth;KS.classList.add('bump');if(KM[clicks])toast(KM[clicks]);
  idle();if(e.target.closest('button,a,input,label,.pill,.pol,.lb'))return;
  EFX[fxi++%EFX.length](e.clientX,e.clientY);
- const x=e.clientX,y=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{const h=document.createElement('div');h.className='hug';document.body.appendChild(h);setTimeout(()=>h.remove(),1000);toast('Abrazo de oso. Te tengo.');hearts(x,y,20)},650)},true);
+ const x=e.clientX,y=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{const h=document.createElement('div');h.className='hug';document.body.appendChild(h);setTimeout(()=>h.remove(),1000);toast('Abrazo de oso.');hearts(x,y,20)},650)},true);
 let lp;['pointerup','pointercancel','pointermove'].forEach(ev=>document.addEventListener(ev,e=>{if(ev!=='pointermove'||e.buttons===0||Math.abs(e.movementX)+Math.abs(e.movementY)>4)clearTimeout(lp)},true));
-document.addEventListener('dblclick',e=>{if(e.target.closest('button,a,input'))return;const d=document.createElement('div');d.className='bigh';d.innerHTML=HEART;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);toast(pick(['Te amo así de grande.','Corazón doble para vos.','Mi corazón hizo boom.']))});
+document.addEventListener('dblclick',e=>{if(e.target.closest('button,a,input'))return;const d=document.createElement('div');d.className='bigh';d.innerHTML=HEART;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);toast(pick(['Te amo así de grande.','Doble clic, doble beso.','Corazón gigante para el gordo.']))});
 /* rastro de corazones con el mouse */
 let lastTrail=0;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const n=performance.now();if(n-lastTrail<70)return;lastTrail=n;
  const p=piece(e.clientX,e.clientY,(Math.random()-.5)*.8,-.6-Math.random(),1);p.w=5+Math.random()*5;p.l=.55;parts.push(p);kick();idle()});
 /* palabras secretas */
-let typed='';const SECRET={teamo:()=>{toast('¡Yo más!');rain(2500)},sere:()=>toast('La más linda del universo (lo dice ella).'),ramita:()=>{toast('Presente, mi amor.');burst(innerWidth/2,innerHeight/2,120)},dillom:()=>toast('13 de diciembre. Vos y yo.'),gordito:()=>{toast('Mi gordito hermoso.');hearts(innerWidth/2,innerHeight/2,40)}};
+let typed='';const SECRET={teamo:()=>{toast('¡Yo más!');rain(2500)},sere:()=>toast('La que armó todo esto.'),dillom:()=>toast('13 de diciembre. Vos y yo.'),gordo:()=>{toast('Ese sos vos.');hearts(innerWidth/2,innerHeight/2,40)}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-12);for(const k in SECRET)if(typed.endsWith(k)){SECRET[k]();typed=''}idle()});
 /* perrito que espía cuando no hay actividad */
-const PK=$('peek'),PKT=$('peekt');let it;const PKL=['¿Seguís ahí, gordito?','Te extraño. Volvé.','Guau. (traducción: te amo)','Che, ¿y el regalo?','Estoy cuidando tu regalo.'];
+const PK=$('peek'),PKT=$('peekt');let it;const PKL=['¿Seguís ahí, gordo?','¿Te dormiste?','Guau. (traducción: te amo)','Che, ¿y el regalo?','Estoy cuidando tu regalo.'];
 function idle(){if(PK.classList.contains('on'))PK.classList.remove('on');clearTimeout(it);it=setTimeout(()=>{PKT.textContent=pick(PKL);PK.classList.add('on')},22000)}
 PK.addEventListener('click',()=>{toast('¡Guau! Me encontraste.');PK.classList.remove('on')});idle();
 /* el título de la pestaña te extraña */
-const TT=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'¡Volvé, gordito! <3':TT});
+const TT=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'¡Volvé, gordo!':TT});
 /* foto en grande al tocarla */
 const LB=$('lb');document.addEventListener('click',e=>{const p=e.target.closest('.pol');if(p&&!p.closest('.lb')&&!p.closest('.fx')){LB.innerHTML=p.outerHTML;LB.classList.add('on');hearts(e.clientX,e.clientY,20)}});
 LB.addEventListener('click',()=>LB.classList.remove('on'));
@@ -443,16 +443,16 @@ A.addEventListener('pointerleave',()=>{ptr=null});
 /* ---------- las 10 capas ---------- */
 const LV=[
 {bg:'#ff3b30',tint:'#ff9d97',ink:'#111',paper:'#ff8a00',rib:'#2d4bff',pat:'dots',t:'Calentando motores',
- note:'Arrancamos tranqui. Antes que nada: estoy muy, muy feliz por tu compañía. Ahora sí, abrí.',
+ note:'Arrancamos tranqui. Primero lo primero: estoy muy feliz de tenerte. Ahora sí, abrí.',
  hint:'Tocá Abrir. Fácil. Por ahora.',won:'¡Abierto! Ah… pero adentro hay otra caja.',
  run(){const b=mk('Abrir');mid(b);let n=0;
   tap(b,()=>{n++;if(n===1){b.textContent='Sí, seguro';b.classList.add('sm');rnd(b);say('¿Seguro? Mirá que adentro hay otra caja.')}
    else if(n===2){b.textContent='Seguro seguro';rnd(b);say('¿Pero seguro seguro seguro?')}else win()})}},
 
 {bg:'#ff8a00',tint:'#ffc27a',ink:'#111',paper:'#ffd400',rib:'#ff3b30',pat:'zig',t:'El botón tímido',
- note:'Qué suerte enorme haberte encontrado, {n}. Ojo: este botón es tímido. Tenele paciencia, como me la tenés a mí.',
+ note:'Gracias por hacerme compañía todos los días, gordo. Ojo que este botón es medio tímido.',
  hint:'Agarralo si podés.',won:'Lo agarraste. Pobrecito, estaba agotado.',helpAt:15000,
- run(){const b=mk('Abrir');mid(b);let left=5,cd=0;const L=['Uy, no.','Casi.','Muy lento, gordito.','Ni ahí.','Jajaja, otra vez.'];
+ run(){const b=mk('Abrir');mid(b);let left=5,cd=0;const L=['Uy, no.','Casi.','Muy lento, gordo.','Ni ahí.','Jajaja, otra vez.'];
   const tired=()=>{b.textContent='Ok, me cansé';say('Me cansé de correr. Agarrame, dale.')};
   const flee=pt=>{far(b,pt);left--;if(left<=0)tired();else say(L[4-left])};
   on(A,'pointermove',()=>{if(left>0&&!busy&&performance.now()>cd&&near(b,95)){cd=performance.now()+250;flee()}});
@@ -460,15 +460,15 @@ const LV=[
   return{mercy(){left=0;tired()}}}},
 
 {bg:'#ffd400',tint:'#fff08a',ink:'#111',paper:'#19c15a',rib:'#ffffff',pat:'check',t:'Modo protector de pantalla',
- note:'Gracias por alegrarme los días, hasta los grises y los de entrega. Este botón rebota como yo cuando te veo.',
+ note:'Me ayudás a estar bien todos los días, aunque sea con un mensaje. Este botón rebota, paciencia.',
  hint:'Rebota por toda la caja. Pegale 2 veces.',won:'¡Le pegaste! Siguiente caja.',helpAt:20000,
  run(){const b=mk('Abrir');bouncer(b,380);let need=2;C.textContent='Faltan 2';
   loop(dt=>{if(step(b,dt,mercy?.4:1))soft(pick(['¡Boing!','Casi toca la esquina…','Esperá… esperá…','Ahora. No, ahora.']))});
   tap(b,()=>{need--;if(!need)return win();C.textContent='Falta 1';b.classList.add('sm');b.sp=450;shout('¡UNA!');say('Ahora más chiquito y más rápido.')});
-  miss(['Afuera.','Erraste por poquito.','Más rápido, gordito.'])}},
+  miss(['Afuera.','Erraste por poquito.','Más rápido, gordo.'])}},
 
 {bg:'#19c15a',tint:'#8fe8b0',ink:'#111',paper:'#20c4f4',rib:'#ff4fa3',pat:'star',t:'¿Cuál de todos?',
- note:'Valoro muchísimo todo lo que tenemos. Lo nuestro es de verdad. Acá, en cambio, hay un solo botón de verdad.',
+ note:'Además de todo, sos mi amigo. Acá hay veinte botones y uno solo es de verdad.',
  hint:'Hay 20 botones y uno solo abre. Se mezclan cuando errás… y también solos.',won:'¡Ese era! Ojo de águila.',helpAt:25000,
  run(){G.classList.add('dim');const g=document.createElement('div');g.className='grid';A.appendChild(g);
   const N=20,F=['Este no','Frío','Nop','Jaja no','Otro','Tibio','Casi','Error 404','Ese menos','Ni cerca','Seguí','Trucho'];let real=0,m=0;const bs=[];
@@ -480,8 +480,8 @@ const LV=[
   return{mercy(){mix()}}}},
 
 {bg:'#20c4f4',tint:'#a6e9fb',ink:'#111',paper:'#ff4fa3',rib:'#ffd400',pat:'heart',t:'Se cortó la luz',
- note:'Vos sos la luz de mis días. Literal: acá se cortó la luz y vas a necesitar una linterna.',
- hint:'Mové el mouse (o arrastrá el dedo) para alumbrar. Encontrá el botón 2 veces; se esconde solo.',won:'¡Volvió la luz! Bueno, más o menos.',helpAt:25000,
+ note:'Tu compañía es irreemplazable. Ahora se cortó la luz, así que vas a tener que buscar con la linterna.',
+ hint:'Mové el mouse (o arrastrá el dedo) para alumbrar. Encontrá el botón 2 veces; se esconde solo.',won:'¡Volvió la luz!',helpAt:25000,
  run(){const d=document.createElement('div');d.className='dark';A.appendChild(d);
   const b=mk('Abrir','sm');rnd(b);let need=2,t=0;C.textContent='Faltan 2';
   const lamp=e=>{const p=rel(e);d.style.setProperty('--x',p.x+'px');d.style.setProperty('--y',p.y+'px')};
@@ -491,8 +491,8 @@ const LV=[
   miss(['Acá no hay nada.','Oscuro, ¿no?','Seguí buscando.'])}},
 
 {bg:'#ff4fa3',tint:'#ffb3d6',ink:'#111',paper:'#2d4bff',rib:'#ff8a00',pat:'stripe',t:'No sueltes',
- note:'Con vos todo se lleva mejor. Mantené apretado y no sueltes, como yo no te pienso soltar a vos.',
- hint:'Mantené apretado hasta llenar la barra. Ojo: el botón se muda.',won:'¡No soltaste! Igualito que yo con vos.',helpAt:25000,
+ note:'Gracias siempre por todo, por bancarme y por estar. Ahora mantené apretado y no sueltes.',
+ hint:'Mantené apretado hasta llenar la barra. Ojo: el botón se muda.',won:'¡No soltaste! Bien ahí.',helpAt:25000,
  run(){const b=mk('Mantené apretado','hold');mid(b);let p=0,down=false,j1=false,j2=false,t1=false,t2=false,shown=-1,pid=null;
   on(b,'pointerdown',e=>{if(busy)return;e.preventDefault();down=true;pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}});
   const up=()=>{if(down&&p>.05&&p<1)say(pick(['¡Soltaste! Se desarma.','Nooo, no sueltes.','Te dije que no sueltes.']));down=false};
@@ -509,7 +509,7 @@ const LV=[
    if(p>=1)win()})}},
 
 {bg:'#2d4bff',tint:'#9aa9ff',ink:'#fff',paper:'#8b3dff',rib:'#ffd400',pat:'dots',t:'Ahora me ves, ahora no',
- note:'Me encanta que seas mi lugar seguro. Este botón, en cambio, no se queda quieto en ningún lado.',
+ note:'Sos la mejor persona que pude haber elegido para estar conmigo. Este botón, en cambio, no se queda quieto.',
  hint:'Aparece y desaparece. Tocá el que dice Abrir 4 veces. Hay truchos.',won:'Atrapado. Se rindió.',helpAt:25000,
  run(){const b=mk('Abrir');let ds=[mk('Abrír'),mk('Abri')];[b,...ds].forEach(rnd);let need=4,t=0;C.textContent='Faltan 4';
   loop(dt=>{t+=dt;if(t>(mercy?1.6:.62)){t=0;rnd(b);blink(b);ds.forEach(x=>{rnd(x);blink(x)})}});
@@ -520,10 +520,10 @@ const LV=[
   return{mercy(){ds.forEach(x=>x.remove());ds=[]}}}},
 
 {bg:'#8b3dff',tint:'#c9a6ff',ink:'#fff',paper:'#00c2a8',rib:'#ff4fa3',pat:'zig',t:'Simón dice te amo',
- note:'Me sé de memoria tu sonrisa. A ver vos cuánta memoria tenés.',
- hint:'Mirá el orden en que se prenden y repetilo. Tres rondas, cada una más larga. Si errás, volvés al principio.',won:'¡Memoria de elefante! Te amo igual.',helpAt:30000,
+ note:'Ya tenemos un montón de cosas lindas juntos. A ver cuánta memoria tenés vos.',
+ hint:'Mirá el orden en que se prenden y repetilo. Tres rondas, cada una más larga. Si errás, volvés al principio.',won:'¡Memoria de elefante!',helpAt:30000,
  run(){G.classList.add('dim');const g=document.createElement('div');g.className='grid pads';A.appendChild(g);
-  const W=['te','amo','mucho','gordito'],COL=['#ff3b30','#ffd400','#20c4f4','#ff4fa3'];
+  const W=['te','amo','mucho','gordo'],COL=['#ff3b30','#ffd400','#20c4f4','#ff4fa3'];
   const ps=W.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='b pad';b.textContent=w;b.style.background=COL[i];g.appendChild(b);return b});
   const goal=()=>mercy?2:3;let round=0,seq=[],pos=0,showing=true;
   const flash=(i,ms)=>{ps[i].classList.add('lit');later(()=>ps[i].classList.remove('lit'),ms)};
@@ -536,7 +536,7 @@ const LV=[
   fresh();return{mercy(){round=0;showing=true;later(fresh,600)}}}},
 
 {bg:'#00c2a8',tint:'#8ff0e0',ink:'#111',paper:'#111111',rib:'#ffd400',pat:'conf',t:'El moño rebelde',
- note:'Espero poder estar a tu lado siempre. Siempre-siempre. Pero primero hay que desatar este moño.',
+ note:'Ya casi terminás los finales y el año. Acá también falta poco: desatá el moño.',
  hint:'Tocá el moño rapidísimo hasta llenar la barra antes de que se vuelva a atar.',won:'Moño desatado. Ya casi.',helpAt:20000,
  run(){G.classList.add('dim');const m=document.createElement('div');m.className='meter';m.innerHTML='<i></i>';A.appendChild(m);const bar=m.firstChild;
   const b=mk('Desatá el moño','bowb');mid(b);let v=0,drift=false,fast=false;
@@ -547,7 +547,7 @@ const LV=[
   loop(dt=>{v=Math.max(0,v-dt*(mercy?.1:.24));bar.style.width=Math.min(100,v*100)+'%';C.textContent=`Moño: ${Math.min(100,Math.round(v*100))}%`;if(drift)step(b,dt,mercy?.4:1)})}},
 
 {bg:'#111111',tint:'#262626',ink:'#fff',line:'#fff',paper:'#d7192a',rib:'#ffd400',pat:'gold',t:'El jefe final',
- note:'Última capa. La más difícil, como todo lo que vale la pena. Vos podés, gordito.',
+ note:'Última capa, la más difícil. Vos podés, gordo.',
  hint:'Atrapá el que dice Abrir, 3 veces. Ojo: se cambian los nombres.',won:'LO LOGRASTE. Ahora sí…',helpAt:0,
  run(){let phase=0,asked=0,cd=0,real=0,prev=0,swapT=0;const t0=performance.now();const all=[mk('Abrir')];bouncer(all[0],340);C.textContent='Faltan 3';
   const fakes=['Abrír','Abir','Arbir','Abrri'];
@@ -564,9 +564,9 @@ const LV=[
   on(A,'pointermove',()=>{if(phase===2&&!mercy&&!busy&&performance.now()>cd&&near(all[real],80)){cd=performance.now()+800;far(all[real]);soft(pick(['Te vi venir.','Olé.','Casi, casi.']))}});
   loop(dt=>{const s=k();all.forEach(b=>step(b,dt,s))});
   every(()=>{A.style.background=pick(LV.slice(0,9).map(l=>l.tint))},1700);
-  miss(['Aire.','Ni cerca.','Jajaja.','Afuera, gordito.']);
+  miss(['Aire.','Ni cerca.','Jajaja.','Afuera, gordo.']);
   return{help(){asked++;if(asked===1)say('No.');else if(asked===2)say('Bueno… no.');
-   else{mercy=true;all.slice(1).forEach(c=>c.remove());all.length=1;real=0;prev=0;label();all[0].classList.remove('sm');say('Dale, porque te amo. Ahora va más lento y sin primos.');H.classList.remove('on')}}}}}
+   else{mercy=true;all.slice(1).forEach(c=>c.remove());all.length=1;real=0;prev=0;label();all[0].classList.remove('sm');say('Bueno, dale. Ahora va más lento y sin primos.');H.classList.remove('on')}}}}}
 ];
 
 /* ---------- navegación ---------- */
@@ -587,7 +587,7 @@ function win(){if(busy)return;busy=true;const L=LV[cur];clean();H.classList.remo
  A.classList.add('open');arenaBurst(cur===LV.length-1?160:90);say(L.won);
  const r=document.createElement('div');r.className='rise';r.innerHTML=pol(cur,-4);A.appendChild(r);
  setTimeout(()=>{const nx=cur+1;wipe(nx<LV.length?LV[nx].bg:'#d7192a',()=>nx<LV.length?go(nx):final())},1900)}
-H.addEventListener('click',()=>{if(busy)return;if(hooks.help)return hooks.help();mercy=true;hooks.mercy&&hooks.mercy();say('Modo piedad activado. Te ayudo porque te quiero.');H.classList.remove('on')});
+H.addEventListener('click',()=>{if(busy)return;if(hooks.help)return hooks.help();mercy=true;hooks.mercy&&hooks.mercy();say('Modo piedad activado. Te ayudo un poquito.');H.classList.remove('on')});
 
 /* ---------- final ---------- */
 const strip=PH.map((_,i)=>pol(i,i%2?-3:3)).join('');
@@ -595,7 +595,7 @@ document.querySelectorAll('.mq .tr').forEach(t=>{t.innerHTML=strip+strip});
 $('wall').innerHTML=PH.map((_,i)=>pol(i,[4,-3,2,-5,3,-2,5,-4,2,-3][i]).replace('style="','style="--d:-'+(i*.37).toFixed(2)+'s;')).join('');
 function final(){clean();cur=LV.length;busy=false;paint('#d7192a','#fff');$('ans').textContent=love;show('final');pips(true);rain(5000);setTimeout(()=>burst(innerWidth/2,innerHeight*.3,160),200);mkCtrl();music(true);setTimeout(()=>{if(!ctrl&&cur===LV.length)$('spfb').style.display='inline-flex'},7000)}
 /* ¿cuánto te amo? */
-const LMT=[[60,'Mmm… cargando…'],[100,'100%. Pará, sigue subiendo.'],[100,'Error: no entra en la barra.'],[100,'Ni en esta barra ni en ninguna.'],[100,'Hasta el infinito y un poquito más.']];let lmi=0;
+const LMT=[[60,'Mmm… cargando…'],[100,'100%. Pará, sigue subiendo.'],[100,'Error: no entra en la barra.'],[100,'Ni en esta barra ni en ninguna.'],[100,'Mucho. Así de simple.']];let lmi=0;
 $('howmuch').addEventListener('click',e=>{const[w,t]=LMT[lmi%LMT.length];lmi++;$('lmi').style.width='0';void $('lmi').offsetWidth;$('lmi').style.width=w+'%';$('lmt').textContent='';
  setTimeout(()=>{$('lmt').textContent=t;if(w===100){const b=document.querySelector('.lmbox');b.classList.remove('boom');void b.offsetWidth;b.classList.add('boom');const r=b.getBoundingClientRect();burst(r.right-30,r.top+40,60);hearts(r.right-30,r.top+40,20)}},1300)});
 /* rastro de fotos en la página final */
