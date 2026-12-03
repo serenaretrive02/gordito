@@ -327,6 +327,7 @@ let who='Ramita',love='Sí',cur=-1,off=[],mercy=false,busy=false,ptr=null,hooks=
 /* ---------- fotos ---------- */
 const PH=[['01','noche de recital'],['02','abrazote'],['03','panchos y vos'],['04','mi lugar favorito'],['05','cachetitos'],
  ['06','fiaca juntos'],['07','trompitas'],['08','en la cancha'],['09','mi favorito'],['10','otra vez cancha']];
+PH.forEach(p=>{const im=new Image();im.src=`fotos/${p[0]}.jpg`});
 const pol=(i,rot)=>`<figure class="pol" style="--rot:${rot}deg"><img src="fotos/${PH[i][0]}.jpg" alt="Foto de Sere y Ramita" loading="lazy"><figcaption>${PH[i][1]}</figcaption></figure>`;
 
 /* ---------- confetti y corazones ---------- */
@@ -611,7 +612,7 @@ let SAPI=null,making=false;
 window.onSpotifyIframeApiReady=API=>{SAPI=API;if(cur===LV.length)mkCtrl()};
 function mkCtrl(){if(!SAPI||ctrl||making)return;making=true;
  SAPI.createController($('sp'),{uri:'spotify:track:5ImiDekN2EOrninm5rxRii',width:'100%',height:152},c=>{ctrl=c;$('spfb').style.display='none';
-  c.addListener('playback_update',e=>{paused=e.data.isPaused;setLbl()});c.addListener('ready',()=>{if(cur===LV.length){mute.hidden=false;music(true)}});
+  c.addListener('playback_update',e=>{const d=e.data;paused=d.isPaused;setLbl();if(d.duration&&d.position>=d.duration-400&&!userPaused){try{c.seek(0);c.resume()}catch(_){}}});c.addListener('ready',()=>{if(cur===LV.length){mute.hidden=false;music(true)}});
   if(cur===LV.length){mute.hidden=false;music(true)}})}
 
 /* ---------- ingreso ---------- */
